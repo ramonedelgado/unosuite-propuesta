@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnoSuite — Vende más propiedades en piloto automático</title>
+<meta name="description" content="Suite de ventas y marketing inmobiliario para México y América Latina. Captura, nutre, agenda y convierte leads de forma automática.">
+<link rel="icon" href="assets/isotipo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Stray";src:url("assets/fonts/Stray-ExtraLight.ttf") format("truetype");font-weight:200;font-display:swap}
+@font-face{font-family:"Stray";src:url("assets/fonts/Stray-Light.ttf") format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:"Stray";src:url("assets/fonts/Stray-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+
+:root{
+  /* Paleta de marca */
+  --white:#FFFFFF;
+  --mist:#F5F5F5;
+  --ink:#212121;
+  --navy:#001661;
+  --royal:#003087;
+  --teal:#0089AD;
+  --sky:#00BFFF;
+  --cyan:#00FFFF;
+  --ice:#98FFFF;
+
+  --ink-2:#55585F;
+  --ink-3:#8C9099;
+  --line:#E6E8EC;
+  --grad-brand:linear-gradient(120deg,var(--navy) 0%,var(--royal) 35%,var(--teal) 65%,var(--sky) 85%,var(--cyan) 100%);
+  --grad-soft:linear-gradient(120deg,#E8FBFF 0%,#FFFFFF 60%);
+  --display:"Stray","Raleway",system-ui,sans-serif;
+  --sans:"Raleway",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --max:1240px;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+/* Tipografía */
+.d{font-family:var(--display);letter-spacing:-.02em;line-height:.98;font-weight:200}
+.d b,.d strong{font-weight:700}
+h1.d{font-size:clamp(48px,7.4vw,112px)}
+h2.d{font-size:clamp(38px,5vw,72px)}
+h3{font-family:var(--sans);font-weight:600;font-size:19px;letter-spacing:-.005em;line-height:1.3}
+.grad-text{background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.tag::before{content:"";width:28px;height:1px;background:currentColor}
+.lead{font-size:19px;color:var(--ink-2);font-weight:400}
+.muted{color:var(--ink-2)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:999px;font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:.01em;transition:transform .25s,box-shadow .25s,background-position .5s,color .2s,border-color .2s;white-space:nowrap;cursor:pointer;border:0}
+.btn-primary{color:#fff;background:linear-gradient(110deg,var(--navy),var(--royal) 45%,var(--teal) 80%,var(--sky));background-size:180% 100%;background-position:0 0;box-shadow:0 10px 30px -12px rgba(0,48,135,.55)}
+.btn-primary:hover{background-position:100% 0;transform:translateY(-1px);box-shadow:0 16px 36px -12px rgba(0,137,173,.6)}
+.btn-line{border:1px solid rgba(33,33,33,.18);background:rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-line:hover{border-color:var(--royal);color:var(--royal)}
+.btn .arr{display:inline-block;transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+
+section{position:relative;padding:140px 0}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.nav .logo img{height:34px;width:auto}
+.nav-links{display:flex;gap:36px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--teal);transition:right .3s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{right:0}
+.nav-cta{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500}
+.nav-cta .btn{height:42px;padding:0 20px;font-size:14px}
+.nav-cta .login{color:var(--ink-2)}
+.nav-cta .login:hover{color:var(--royal)}
+
+/* HERO */
+.hero{min-height:100vh;min-height:100svh;padding:0;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url("assets/img/bg-ciudad.jpg") right center/cover no-repeat;transform:scale(1.04);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.08) translateX(-1%)}}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 92%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:180px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0}
+/* Columna izquierda: todo el contenido. Columna derecha: vacía, reservada para la imagen */
+.hero-copy{grid-column:1;min-width:0}
+.hero h1{margin:26px 0 30px;color:var(--ink);font-size:clamp(44px,min(6.2vw,11.5vh),100px);line-height:.95;letter-spacing:-.025em}
+.hero .tag{line-height:1.5}
+.hero h1 b{display:block}
+.hero .lead{max-width:520px;color:#3d4248}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.hero-meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(0,191,255,.18)}
+.scroll-cue{position:absolute;z-index:3;left:32px;bottom:40px;display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-3)}
+.scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--teal),transparent);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:-20px;width:1px;height:20px;background:var(--royal);animation:cue 2s infinite}
+@keyframes cue{to{top:46px}}
+
+/* FLOW (panel sobre el hero) */
+.flow-wrap{position:relative;z-index:4;margin-top:-120px;padding:0}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.9);border-radius:24px;box-shadow:0 30px 80px -40px rgba(0,22,97,.35),inset 0 1px 0 #fff;overflow:hidden}
+.flow-step{padding:28px 26px 30px;border-right:1px solid var(--line);position:relative}
+.flow-step:last-child{border-right:0}
+.flow-step .n{font-family:var(--display);font-weight:200;font-size:40px;line-height:1;color:var(--ink-3)}
+.flow-step h3{margin:18px 0 6px;font-size:16px}
+.flow-step p{font-size:14px;color:var(--ink-2);line-height:1.5}
+.flow-step::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--grad-brand)}
+.flow-step.on::before{animation:fill 1.6s ease forwards}
+.flow-step.on .n{color:var(--royal)}
+@keyframes fill{to{width:100%}}
+
+/* STATEMENT */
+.statement{padding:160px 0 120px;overflow:hidden;isolation:isolate}
+html,body{overflow-x:clip}
+.statement-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:80px;align-items:end}
+.statement h2{font-size:clamp(44px,6.2vw,96px)}
+.statement .lead{max-width:420px}
+.big-one{position:absolute;right:-60px;top:40px;font-family:var(--display);font-weight:200;font-size:clamp(280px,40vw,620px);line-height:.8;background:linear-gradient(180deg,rgba(0,191,255,.14),rgba(0,255,255,0) 75%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;user-select:none;z-index:-1}
+
+/* MÓDULOS (lista experimental) */
+.modules{border-top:1px solid var(--line)}
+.mod{display:grid;grid-template-columns:110px 1.1fr 1fr 48px;gap:32px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .35s}
+.mod::before{content:"";position:absolute;inset:0;background:var(--grad-soft);opacity:0;transition:opacity .35s;z-index:-1;border-radius:4px}
+.mod:hover{padding-left:20px;padding-right:20px}
+.mod:hover::before{opacity:1}
+.mod .n{font-family:var(--display);font-weight:200;font-size:56px;line-height:1;color:#C9CDD3;transition:color .3s}
+.mod:hover .n{color:var(--teal)}
+.mod h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.015em;line-height:1.05}
+.mod h3 span{font-weight:200}
+.mod p{color:var(--ink-2);font-size:16px}
+.mod .go{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--royal);transition:background .3s,color .3s,transform .3s,border-color .3s}
+.mod:hover .go{background:var(--royal);color:#fff;border-color:var(--royal);transform:rotate(-45deg)}
+
+/* MÉTODO */
+.method{padding:0;overflow:hidden;background:#fff}
+.method-hero{position:relative;min-height:720px;display:flex;align-items:center}
+.method-bg{position:absolute;inset:0;background:url("assets/img/bg-equipo.jpg") left center/cover no-repeat}
+.method-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:28%;background:linear-gradient(#fff,rgba(255,255,255,0));z-index:1}
+.method-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(rgba(255,255,255,0),#fff);z-index:1}
+.method-hero .wrap{position:relative;z-index:2;width:100%;display:flex;justify-content:flex-end}
+.method-copy{max-width:600px;padding:120px 0}
+.formula{font-family:var(--display);font-size:clamp(30px,3.6vw,52px);line-height:1.12;letter-spacing:-.02em;margin:28px 0 30px}
+.formula span{font-weight:200;color:var(--ink-2)}
+.formula b{font-weight:700}
+.formula .hl{display:inline-block;padding:0 .12em;background:linear-gradient(transparent 62%,rgba(0,255,255,.55) 62%)}
+.method-copy p+p{margin-top:16px}
+.cite{margin-top:26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:40px 0 140px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 28px 36px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
+.pillar:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(0,22,97,.35);border-color:transparent}
+.pillar .n{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--ink-3)}
+.pillar h3{font-family:var(--display);font-weight:700;font-size:clamp(22px,1.9vw,28px);overflow-wrap:anywhere;letter-spacing:-.015em;margin:56px 0 8px}
+.pillar .k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:22px}
+.pillar ul{list-style:none;display:grid;gap:11px}
+.pillar li{font-size:15px;color:var(--ink-2);padding-left:20px;position:relative;line-height:1.45}
+.pillar li::before{content:"";position:absolute;left:0;top:10px;width:9px;height:1px;background:var(--sky)}
+.pillar.key{background:linear-gradient(150deg,var(--navy),var(--royal) 55%,var(--teal));color:#fff;border:0}
+.pillar.key .n{color:var(--ice)}
+.pillar.key .k{color:var(--cyan)}
+.pillar.key li{color:rgba(255,255,255,.86)}
+.pillar.key li::before{background:var(--cyan)}
+.pillar.key::after{content:"";position:absolute;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,255,.45),transparent 65%)}
+
+/* RESULTADOS */
+.results{background:var(--mist)}
+.sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end;margin-bottom:72px}
+.sec-head .lead{justify-self:end;max-width:420px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.out{background:var(--mist);padding:34px 30px 38px;display:flex;flex-direction:column;gap:30px;transition:background .3s}
+.out:hover{background:#fff}
+.out .n{font-family:var(--display);font-weight:200;font-size:30px;line-height:1;color:var(--teal)}
+.out p{font-size:16px;font-weight:500;color:var(--ink);line-height:1.5}
+
+/* BENEFICIOS */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ben{border-radius:var(--r);padding:30px 26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.ben::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--grad-brand);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.ben:hover{transform:translateY(-4px);border-color:#d5e9f1}
+.ben:hover::after{transform:scaleX(1)}
+.ben .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#E6FAFF,#fff);border:1px solid #D7F1FA;color:var(--royal)}
+.ben p{font-size:16px;font-weight:600;line-height:1.4}
+
+/* AUDIENCIA (azul profundo) */
+.aud{background:linear-gradient(160deg,var(--navy) 0%,#00256f 45%,var(--royal) 100%);color:#fff;overflow:hidden}
+.aud::before{content:"";position:absolute;width:780px;height:780px;right:-260px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(0,191,255,.35),transparent 62%)}
+.aud::after{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-280px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,255,.18),transparent 65%)}
+.aud .wrap{position:relative;z-index:1;display:grid;grid-template-columns:.9fr 1.1fr;gap:90px;align-items:start}
+.aud .tag{color:var(--cyan)}
+.aud .lead{color:rgba(255,255,255,.72);margin-top:28px}
+.needs{border-top:1px solid rgba(255,255,255,.16)}
+.need{display:grid;grid-template-columns:70px 1fr;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:21px;font-weight:400;line-height:1.4}
+.need .n{font-family:var(--display);font-weight:200;font-size:28px;line-height:1;color:var(--cyan)}
+.aud-note{margin-top:36px;padding:26px 28px;border-radius:var(--r);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);font-size:17px;color:rgba(255,255,255,.9)}
+.aud-note b{color:var(--cyan);font-weight:600}
+
+/* CTA */
+.cta{overflow:hidden;text-align:center}
+.cta-orb{position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(0,255,255,.28) 0%,rgba(0,191,255,.14) 35%,rgba(255,255,255,0) 65%);z-index:-1;animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.08)}}
+.cta h2{font-size:clamp(46px,6.6vw,104px);max-width:980px;margin:28px auto 0}
+.cta .lead{max-width:560px;margin:30px auto 0}
+.cta .hero-actions{justify-content:center}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;margin:56px auto 0}
+.chip{padding:11px 18px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink-2);backdrop-filter:blur(6px)}
+.chip b{color:var(--teal);font-weight:700;margin-right:6px}
+
+/* CONTACTO */
+.contact{background:var(--mist)}
+.contact .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:90px;align-items:start}
+.contact .lead{margin:28px 0 40px}
+.c-points{display:grid;gap:16px}
+.c-points div{display:flex;gap:14px;align-items:center;font-size:15px;font-weight:500}
+.c-points div::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat,linear-gradient(135deg,var(--royal),var(--sky))}
+form{background:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px;box-shadow:0 40px 80px -50px rgba(0,22,97,.3)}
+.field{display:grid;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+label em{color:var(--teal);font-style:normal}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #D3D6DB;border-radius:0;padding:10px 0 12px;width:100%;outline:none;transition:border-color .25s;-webkit-appearance:none;appearance:none}
+select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003087' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 2px center/16px no-repeat}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--sky)}
+.actions{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:10px}
+.actions small{color:var(--ink-3);font-size:13px}
+.sent{grid-column:1/-1;display:none;padding:16px 18px;border-radius:14px;background:#E6FAFF;color:var(--royal);font-size:15px;font-weight:500}
+
+/* FOOTER */
+footer{padding:80px 0 40px;background:#fff}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
+.foot .logo img{height:36px;width:auto}
+.foot-links{display:flex;gap:64px;font-size:15px}
+.foot-links div{display:grid;gap:12px;align-content:start}
+.foot-links .h{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.foot-links a{color:var(--ink-2)}
+.foot-links a:hover{color:var(--royal)}
+.foot-word{font-family:var(--display);font-weight:200;font-size:clamp(64px,15vw,230px);line-height:.85;letter-spacing:-.04em;margin-top:70px;background:linear-gradient(180deg,#E3ECF3,#fff 95%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.foot-word b{font-weight:700}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px;margin-top:10px;font-size:13px;color:var(--ink-3)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Responsive */
+@media (max-width:1080px){
+  .nav-links{display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .hero h1{font-size:clamp(44px,6.8vw,80px)}
+  .statement-grid,.sec-head,.aud .wrap,.contact .wrap{grid-template-columns:1fr;gap:40px}
+  .sec-head .lead{justify-self:start}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .flow-step:nth-child(3){border-right:0}
+  .flow-step:nth-child(-n+3){border-bottom:1px solid var(--line)}
+  .pillars,.benefits{grid-template-columns:repeat(2,1fr)}
+  .outcomes{grid-template-columns:repeat(2,1fr)}
+  .mod{grid-template-columns:80px 1fr 48px}
+  .mod p{grid-column:2/3;grid-row:2}
+  .mod .go{grid-row:1/3;grid-column:3}
+  .method-hero{min-height:640px}
+  .method-bg{background-position:30% center}
+  .method-copy{max-width:min(520px,56%);padding:100px 0}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  section{padding:96px 0}
+  .nav .wrap{height:68px}
+  .nav .logo img{height:28px}
+  .nav-cta .login{display:none}
+  .nav-cta .btn{height:38px;padding:0 16px;font-size:13px}
+  /* Hero móvil: foto vertical arriba, texto sobre su parte lisa inferior;
+     el color final de la foto (#F0FEFF) prolonga la sección lo necesario */
+  .hero{min-height:0;align-items:flex-start}
+  .hero-bg{background:#F0FEFF url("assets/img/bg-ciudad-movil.jpg") center top/100% auto no-repeat;transform:none;animation:none}
+  .hero::after{height:220px}
+  .hero .wrap{padding-top:calc(100vw * 1.02);padding-bottom:150px;grid-template-columns:1fr}
+  .hero h1{font-size:clamp(40px,11vw,56px)}
+  .hero .lead{font-size:17px}
+  .scroll-cue{display:none}
+  .btn{height:50px}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center}
+  .flow-wrap{margin-top:-90px}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow-step{border-right:1px solid var(--line) !important;border-bottom:1px solid var(--line);padding:22px 18px}
+  .flow-step:nth-child(2n){border-right:0 !important}
+  .flow-step:last-child{grid-column:1/-1;border-bottom:0;border-right:0 !important}
+  .flow-step .n{font-size:30px}
+  .statement{padding:110px 0 80px}
+  .big-one{right:-40px;top:20px}
+  .mod{grid-template-columns:56px 1fr;gap:14px 18px;padding:26px 0}
+  .mod:hover{padding-left:0;padding-right:0}
+  .mod .n{font-size:38px}
+  .mod .go{display:none}
+  /* Móvil: la persona arriba, el texto sobre la zona lisa que se desvanece hacia abajo */
+  .method-hero{min-height:0;align-items:flex-start}
+  .method-bg{background:#F0FEFF url("assets/img/bg-equipo-movil.jpg") center top/100% auto no-repeat}
+  .method-hero::before{height:80px}
+  .method-hero::after{height:200px}
+  .method-copy{max-width:100%;padding:calc(100vw * 1.12) 0 120px}
+  .pillars,.benefits,.outcomes{grid-template-columns:1fr}
+  .pillars{padding-bottom:96px}
+  .pillar h3{margin-top:32px}
+  .ben{min-height:0}
+  .need{grid-template-columns:48px 1fr;font-size:18px;padding:24px 0}
+  .cta-orb{width:560px;height:560px}
+  form{grid-template-columns:1fr;padding:26px 20px;border-radius:22px}
+  .foot-links{gap:40px;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="UnoSuite, inicio"><img src="assets/logo.svg" alt="UnoSuite"></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#plataforma">Plataforma</a>
+      <a href="#metodo">Método</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="login" href="https://app.unosuite.com/">Iniciar sesión</a>
+      <a class="btn btn-primary" href="https://www.unosuite.com/unosuite-14dias">Prueba 14 días</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="tag rv">Suite de ventas y marketing inmobiliario</span>
+      <h1 class="d rv d1">Vende más propiedades <b class="grad-text">en piloto automático.</b></h1>
+      <p class="lead rv d2">Un sistema multicanal que trabaja junto a tu equipo comercial y reduce el tiempo entre que un lead llega y se convierte en venta.</p>
+      <div class="hero-actions rv d3">
+        <a class="btn btn-primary" href="https://www.unosuite.com/unosuite-14dias">Comenzar prueba gratuita <span class="arr">→</span></a>
+        <a class="btn btn-line" href="#contacto">Hablar con un especialista</a>
+      </div>
+      <div class="hero-meta rv d3">
+        <span>14 días gratis</span><span>Sin contratos a largo plazo</span><span>México y América Latina</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLUJO -->
+<div class="flow-wrap">
+  <div class="wrap">
+    <div class="flow rv" id="flow" aria-label="Cómo trabaja UnoSuite">
+      <div class="flow-step"><div class="n">01</div><h3>Captura</h3><p>Cada lead de tu pauta entra al sistema al instante.</p></div>
+      <div class="flow-step"><div class="n">02</div><h3>Automatiza</h3><p>SMS, voz y correo según cada acción del prospecto.</p></div>
+      <div class="flow-step"><div class="n">03</div><h3>Nutre</h3><p>Presencia constante a 1, 3 y 6+ meses.</p></div>
+      <div class="flow-step"><div class="n">04</div><h3>Agenda</h3><p>Citas confirmadas y recordadas en automático.</p></div>
+      <div class="flow-step"><div class="n">05</div><h3>Mide</h3><p>Reportes en tiempo real de cada cita y cierre.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- STATEMENT + MÓDULOS -->
+<section class="statement" id="plataforma">
+  <div class="big-one" aria-hidden="true">1</div>
+  <div class="wrap">
+    <div class="statement-grid" style="margin-bottom:90px">
+      <h2 class="d rv">1 Suite.<br><b>1 Objetivo.</b></h2>
+      <p class="lead rv d1">Mejorar drásticamente tu tasa de conversión. Cinco módulos conectados que cubren el ciclo comercial completo, del primer clic al contrato firmado.</p>
+    </div>
+    <div class="modules">
+      <div class="mod rv"><span class="n">01</span><h3>Sistemas de <span>captura</span></h3><p>Landing pages y formularios que convierten tráfico pagado en leads calificados.</p><span class="go" aria-hidden="true">→</span></div>
+      <div class="mod rv"><span class="n">02</span><h3>Automatización <span>de marketing</span></h3><p>Mensajes por SMS, llamadas y correo que se disparan según el comportamiento del prospecto.</p><span class="go" aria-hidden="true">→</span></div>
+      <div class="mod rv"><span class="n">03</span><h3>Nutrición <span>larga</span></h3><p>Mantente presente con quienes aún no están listos y regrésalos al embudo.</p><span class="go" aria-hidden="true">→</span></div>
+      <div class="mod rv"><span class="n">04</span><h3>Agenda <span>automática</span></h3><p>Citas por llamada, Zoom o presenciales con recordatorios que elevan la asistencia.</p><span class="go" aria-hidden="true">→</span></div>
+      <div class="mod rv"><span class="n">05</span><h3>CRM <span>y reporting</span></h3><p>Pipeline, alertas al equipo y reportes en tiempo real sobre citas y ventas.</p><span class="go" aria-hidden="true">→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section class="method" id="metodo">
+  <div class="method-hero">
+    <div class="method-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="method-copy">
+        <span class="tag rv">El método</span>
+        <div class="formula rv d1" role="img" aria-label="Comportamiento igual a motivación más habilidad más señales">
+          <b>Comportamiento</b> <span>=</span><br>
+          <span>Motivación +</span><br>
+          <span>Habilidad +</span><br>
+          <b class="hl">Señales</b>
+        </div>
+        <p class="lead rv d2">La mayoría de los anunciantes solo trabaja la motivación. Pero que un prospecto conteste, agende, asista y compre depende también de su habilidad y de las señales que recibe en el momento justo.</p>
+        <p class="muted rv d2">Las señales son el eslabón más descuidado. UnoSuite las automatiza desde tus landing pages, formularios y CRM.</p>
+        <p class="cite rv d3">Modelo de comportamiento humano · B.J. Fogg</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pillars">
+      <div class="pillar rv">
+        <div class="n">01</div><h3>Comportamientos</h3><div class="k">Esperas que tus clientes</div>
+        <ul><li>Respondan llamadas</li><li>Contesten a tus vendedores</li><li>Agenden citas</li><li>Compren</li></ul>
+      </div>
+      <div class="pillar rv d1">
+        <div class="n">02</div><h3>Motivación</h3><div class="k">Comunica persuasivamente</div>
+        <ul><li>Mensajes visuales y enfocados en el futuro</li><li>Inercia y dirección</li><li>Escasez y prueba social</li></ul>
+      </div>
+      <div class="pillar rv d2">
+        <div class="n">03</div><h3>Habilidad</h3><div class="k">Deberás enfocarte en</div>
+        <ul><li>Prospectos con capacidad de pago</li><li>Reducir tiempo, movimiento y esfuerzo cognitivo</li><li>Eliminar fricción</li></ul>
+      </div>
+      <div class="pillar key rv d3">
+        <div class="n">04 · UnoSuite</div><h3>Señales</h3><div class="k">UnoSuite te ayuda a</div>
+        <ul><li>Alertar a vendedores y gerencia</li><li>Enviar bienvenida y recordatorios por SMS, voz y email</li><li>Nutrir leads en todos los canales</li><li>Automatizar marketing y ventas</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="results" id="resultados">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="tag rv">Resultados</span>
+        <h2 class="d rv d1" style="margin-top:26px">Lo que lograrás <b>con UnoSuite.</b></h2>
+      </div>
+      <p class="lead rv d2">Diseñado por expertos en venta uno a uno. Vende más propiedades, más rápido y con menos recursos.</p>
+    </div>
+    <div class="outcomes rv">
+      <div class="out"><span class="n">01</span><p>Reducir el tiempo entre que llega un lead y un vendedor lo contacta.</p></div>
+      <div class="out"><span class="n">02</span><p>Identificar a los leads que quieren comprar este mes.</p></div>
+      <div class="out"><span class="n">03</span><p>Mantenerte presente 1, 3 y 6+ meses con quienes no avanzaron.</p></div>
+      <div class="out"><span class="n">04</span><p>Reducir la rotación de vendedores con prospectos de calidad y más comisiones.</p></div>
+      <div class="out"><span class="n">05</span><p>Recibir alertas si un vendedor no atendió a un prospecto a tiempo.</p></div>
+      <div class="out"><span class="n">06</span><p>Regresar al embudo a leads que te contactaron hace 1, 3 o 6 meses.</p></div>
+      <div class="out"><span class="n">07</span><p>Mantener el pipeline lleno de oportunidades reales.</p></div>
+      <div class="out"><span class="n">08</span><p>Facilitar el agendado de citas por llamada, Zoom o en persona.</p></div>
+      <div class="out"><span class="n">09</span><p>Responder más rápido y fortalecer la conexión emocional.</p></div>
+      <div class="out"><span class="n">10</span><p>Aumentar el showrate con recordatorios por SMS, email y voz.</p></div>
+      <div class="out"><span class="n">11</span><p>Diseñar tu comunicación desde la estrategia y entregarla mes tras mes.</p></div>
+      <div class="out"><span class="n">12</span><p>Ver en tiempo real los resultados de cada cita.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="tag rv">Beneficios</span>
+        <h2 class="d rv d1" style="margin-top:26px">Más cierres. <b>Menos dependencia.</b></h2>
+      </div>
+      <p class="lead rv d2">Algunos de los múltiples beneficios que obtiene tu operación comercial.</p>
+    </div>
+    <div class="benefits">
+      <div class="ben rv"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><p>Capitaliza tu presupuesto de pauta en social media.</p></div>
+      <div class="ben rv d1"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><p>Un equipo de ventas con más cierres y totalmente motivado.</p></div>
+      <div class="ben rv d2"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p>Mejor percepción del cliente y confianza inmediata.</p></div>
+      <div class="ben rv d3"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p>Menos dependencia de vendedores estrella: recuperas el control.</p></div>
+      <div class="ben rv"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><p>Mayor asistencia a citas: ningún cliente las olvida.</p></div>
+      <div class="ben rv d1"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><p>Ciclo de venta más corto, de prospecto a cita.</p></div>
+      <div class="ben rv d2"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 7 9 18l-5-5"/></svg></span><p>Facilita el trabajo diario de los vendedores.</p></div>
+      <div class="ben rv d3"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><p>Recordatorios automáticos por SMS, llamadas y correos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCIA -->
+<section class="aud">
+  <div class="wrap">
+    <div>
+      <span class="tag rv">Para CEOs, gerentes y directores</span>
+      <h2 class="d rv d1" style="margin-top:26px">Un gran producto <b>ya no es suficiente.</b></h2>
+      <p class="lead rv d2">Tus vendedores y tu sala de ventas son puntos de contacto. UnoSuite optimiza los digitales y llega directo al smartphone de cada prospecto.</p>
+    </div>
+    <div>
+      <div class="needs">
+        <div class="need rv"><span class="n">01</span><span>Mejorar el valor percibido y la sensación de oportunidad.</span></div>
+        <div class="need rv d1"><span class="n">02</span><span>Generar confianza inmediata en el desarrollo y en los vendedores.</span></div>
+        <div class="need rv d2"><span class="n">03</span><span>Atraer, capturar y mantener la comunicación en todo el viaje de compra.</span></div>
+        <div class="need rv d3"><span class="n">04</span><span>Motivar, persuadir y guiar al prospecto hasta la compra.</span></div>
+      </div>
+      <div class="aud-note rv">Si ya tienes una oferta de valor sólida y un equipo de generación de demanda, <b>UnoSuite es lo único que te falta</b> para hiperacelerar tus ventas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-orb" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="tag rv">Llegó la hora</span>
+    <h2 class="d rv d1">Delega el trabajo duro. <b class="grad-text">Acelera desde la estrategia.</b></h2>
+    <p class="lead rv d2">Sin herramientas de apalancamiento, crecer significa más trabajo. Con UnoSuite, crecer significa mejores sistemas.</p>
+    <div class="hero-actions rv d3">
+      <a class="btn btn-primary" href="https://www.unosuite.com/unosuite-14dias">Comenzar prueba gratuita <span class="arr">→</span></a>
+      <a class="btn btn-line" href="#contacto">Contáctanos</a>
+    </div>
+    <div class="chips rv">
+      <span class="chip"><b>+</b>Ingresos con menos carga de trabajo</span>
+      <span class="chip"><b>−</b>Fricción y ciclo de venta</span>
+      <span class="chip"><b>−</b>Estrés y tareas rutinarias</span>
+      <span class="chip"><b>−</b>Dependencia de vendedores y agencias</span>
+      <span class="chip"><b>+</b>Contratos firmados, incluso de vacaciones</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <span class="tag rv">Contacto</span>
+      <h2 class="d rv d1" style="margin-top:26px">Aplica para <b>ser parte.</b></h2>
+      <p class="lead rv d2">Únete a través de un partner autorizado o completa la solicitud y un especialista te contactará.</p>
+      <div class="c-points rv d3">
+        <div>Asesoría de un especialista</div>
+        <div>Implementación guiada</div>
+        <div>Respetamos tu privacidad e información</div>
+      </div>
+    </div>
+    <form class="rv d1" id="form" novalidate>
+      <div class="field"><label for="f-nombre">Nombre <em>*</em></label><input id="f-nombre" name="nombre" required autocomplete="name"></div>
+      <div class="field"><label for="f-correo">Correo <em>*</em></label><input id="f-correo" name="correo" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="f-tel">Teléfono / Móvil <em>*</em></label><input id="f-tel" name="telefono" type="tel" required autocomplete="tel"></div>
+      <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
+      <div class="field"><label for="f-pais">País <em>*</em></label><input id="f-pais" name="pais" required autocomplete="country-name"></div>
+      <div class="field"><label for="f-ciudad">Ciudad / Localidad <em>*</em></label><input id="f-ciudad" name="ciudad" required autocomplete="address-level2"></div>
+      <div class="field full"><label for="f-retos">Retos de tu empresa</label><input id="f-retos" name="retos"></div>
+      <div class="field full"><label for="f-fuente">¿Cómo conociste UnoSuite?</label>
+        <select id="f-fuente" name="fuente"><option value="">Selecciona una opción</option><option>Redes sociales</option><option>Google</option><option>Recomendación</option><option>Partner autorizado</option><option>Evento</option><option>Otro</option></select>
+      </div>
+      <div class="field full"><label for="f-dudas">Dudas / Comentarios</label><textarea id="f-dudas" name="comentarios"></textarea></div>
+      <div class="sent" id="sent">Gracias. Recibimos tu solicitud y un especialista te contactará pronto.</div>
+      <div class="actions">
+        <small>* Campos obligatorios</small>
+        <button type="submit" class="btn btn-primary">Enviar solicitud <span class="arr">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="logo" aria-label="UnoSuite"><img src="assets/logo.svg" alt="UnoSuite"></a>
+        <p class="muted" style="margin-top:18px;font-size:15px;max-width:300px">Suite de ventas y marketing inmobiliario para México y América Latina.</p>
+      </div>
+      <div class="foot-links">
+        <div><span class="h">Producto</span><a href="#plataforma">Plataforma</a><a href="#metodo">Método</a><a href="#resultados">Resultados</a></div>
+        <div><span class="h">Cuenta</span><a href="https://app.unosuite.com/">Iniciar sesión</a><a href="https://www.unosuite.com/unosuite-14dias">Prueba 14 días</a><a href="#contacto">Contacto</a></div>
+        <div><span class="h">Social</span><a href="https://www.facebook.com/unosuite" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/unosuite" target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">Uno<b>Suite</b></div>
+    <div class="foot-bottom"><span>© 2026 UnoSuite. Todos los derechos reservados.</span><span>Vende más. Trabaja menos.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('scrolled',scrollY>20)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }else els.forEach(function(el){el.classList.add('on')});
+
+  // Flujo: los pasos se encienden en secuencia
+  var flow=document.getElementById('flow'),steps=flow.querySelectorAll('.flow-step'),started=false;
+  function run(){steps.forEach(function(s,i){setTimeout(function(){s.classList.add('on')},300+i*450)})}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!started){started=true;run();o.disconnect()}},{threshold:.4}).observe(flow);
+  }else run();
+
+  var f=document.getElementById('form');
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();var ok=true;
+    f.querySelectorAll('[required]').forEach(function(i){
+      var bad=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value));
+      i.style.borderColor=bad?'#E5484D':'';if(bad)ok=false;
+    });
+    if(ok){document.getElementById('sent').style.display='block';f.reset();}
+  });
+})();
+</script>
+</body>
+</html>
