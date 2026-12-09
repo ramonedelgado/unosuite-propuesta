@@ -107,7 +107,8 @@ section{position:relative;padding:140px 0}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.9);border-radius:24px;box-shadow:0 30px 80px -40px rgba(0,22,97,.35),inset 0 1px 0 #fff;overflow:hidden}
 .flow-step{padding:28px 26px 30px;border-right:1px solid var(--line);position:relative}
 .flow-step:last-child{border-right:0}
-.flow-step .n{font-family:var(--display);font-weight:200;font-size:40px;line-height:1;color:var(--ink-3)}
+.n svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.flow-step .n{width:34px;height:34px;color:var(--ink-3);transition:color .6s}
 .flow-step h3{margin:18px 0 6px;font-size:16px}
 .flow-step p{font-size:14px;color:var(--ink-2);line-height:1.5}
 .flow-step::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--grad-brand)}
@@ -129,8 +130,9 @@ html,body{overflow-x:clip}
 .mod::before{content:"";position:absolute;inset:0;background:var(--grad-soft);opacity:0;transition:opacity .35s;z-index:-1;border-radius:4px}
 .mod:hover{padding-left:20px;padding-right:20px}
 .mod:hover::before{opacity:1}
-.mod .n{font-family:var(--display);font-weight:200;font-size:56px;line-height:1;color:#C9CDD3;transition:color .3s}
-.mod:hover .n{color:var(--teal)}
+.mod .n{width:50px;height:50px;color:#AEB8C4;transition:color .3s,transform .35s}
+.mod .n svg{stroke-width:1.1}
+.mod:hover .n{color:var(--teal);transform:scale(1.06)}
 .mod h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.015em;line-height:1.05}
 .mod h3 span{font-weight:200}
 .mod p{color:var(--ink-2);font-size:16px}
@@ -155,8 +157,10 @@ html,body{overflow-x:clip}
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:40px 0 140px}
 .pillar{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 28px 36px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
 .pillar:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(0,22,97,.35);border-color:transparent}
-.pillar .n{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--ink-3)}
-.pillar h3{font-family:var(--display);font-weight:700;font-size:clamp(22px,1.9vw,28px);overflow-wrap:anywhere;letter-spacing:-.015em;margin:56px 0 8px}
+.pillar .n{display:flex;align-items:center;gap:14px;height:38px;color:var(--teal)}
+.pillar .n svg{width:38px;height:38px;flex:none}
+.pillar .n span{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:none}
+.pillar h3{font-family:var(--display);font-weight:700;font-size:clamp(22px,1.9vw,28px);overflow-wrap:anywhere;letter-spacing:-.015em;margin:44px 0 8px}
 .pillar .k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:22px}
 .pillar ul{list-style:none;display:grid;gap:11px}
 .pillar li{font-size:15px;color:var(--ink-2);padding-left:20px;position:relative;line-height:1.45}
@@ -175,7 +179,7 @@ html,body{overflow-x:clip}
 .outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .out{background:var(--mist);padding:34px 30px 38px;display:flex;flex-direction:column;gap:30px;transition:background .3s}
 .out:hover{background:#fff}
-.out .n{font-family:var(--display);font-weight:200;font-size:30px;line-height:1;color:var(--teal)}
+.out .n{width:34px;height:34px;color:var(--teal)}
 .out p{font-size:16px;font-weight:500;color:var(--ink);line-height:1.5}
 
 /* BENEFICIOS */
@@ -196,7 +200,7 @@ html,body{overflow-x:clip}
 .aud .lead{color:rgba(255,255,255,.72);margin-top:28px}
 .needs{border-top:1px solid rgba(255,255,255,.16)}
 .need{display:grid;grid-template-columns:70px 1fr;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:21px;font-weight:400;line-height:1.4}
-.need .n{font-family:var(--display);font-weight:200;font-size:28px;line-height:1;color:var(--cyan)}
+.need .n{width:32px;height:32px;margin-top:2px;color:var(--cyan)}
 .aud-note{margin-top:36px;padding:26px 28px;border-radius:var(--r);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);font-size:17px;color:rgba(255,255,255,.9)}
 .aud-note b{color:var(--cyan);font-weight:600}
 
@@ -293,12 +297,12 @@ footer{padding:80px 0 40px;background:#fff}
   .flow-step{border-right:1px solid var(--line) !important;border-bottom:1px solid var(--line);padding:22px 18px}
   .flow-step:nth-child(2n){border-right:0 !important}
   .flow-step:last-child{grid-column:1/-1;border-bottom:0;border-right:0 !important}
-  .flow-step .n{font-size:30px}
+  .flow-step .n{width:28px;height:28px}
   .statement{padding:110px 0 80px}
   .big-one{right:-40px;top:20px}
   .mod{grid-template-columns:56px 1fr;gap:14px 18px;padding:26px 0}
   .mod:hover{padding-left:0;padding-right:0}
-  .mod .n{font-size:38px}
+  .mod .n{width:38px;height:38px}
   .mod .go{display:none}
   /* Móvil: la persona arriba, el texto sobre la zona lisa que se desvanece hacia abajo */
   .method-hero{min-height:0;align-items:flex-start}
@@ -359,11 +363,11 @@ footer{padding:80px 0 40px;background:#fff}
 <div class="flow-wrap">
   <div class="wrap">
     <div class="flow rv" id="flow" aria-label="Cómo trabaja UnoSuite">
-      <div class="flow-step"><div class="n">01</div><h3>Captura</h3><p>Cada lead de tu pauta entra al sistema al instante.</p></div>
-      <div class="flow-step"><div class="n">02</div><h3>Automatiza</h3><p>SMS, voz y correo según cada acción del prospecto.</p></div>
-      <div class="flow-step"><div class="n">03</div><h3>Nutre</h3><p>Presencia constante a 1, 3 y 6+ meses.</p></div>
-      <div class="flow-step"><div class="n">04</div><h3>Agenda</h3><p>Citas confirmadas y recordadas en automático.</p></div>
-      <div class="flow-step"><div class="n">05</div><h3>Mide</h3><p>Reportes en tiempo real de cada cita y cierre.</p></div>
+      <div class="flow-step"><div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></div><h3>Captura</h3><p>Cada lead de tu pauta entra al sistema al instante.</p></div>
+      <div class="flow-step"><div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Automatiza</h3><p>SMS, voz y correo según cada acción del prospecto.</p></div>
+      <div class="flow-step"><div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 8 9 5 4 5c0 4 3 7 8 7z"/><path d="M12 10c0-3.5 2.5-6 7-6 0 3.5-2.5 6-7 6z"/></svg></div><h3>Nutre</h3><p>Presencia constante a 1, 3 y 6+ meses.</p></div>
+      <div class="flow-step"><div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg></div><h3>Agenda</h3><p>Citas confirmadas y recordadas en automático.</p></div>
+      <div class="flow-step"><div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M6 17v-4M11 17V8M16 17v-6M20 17V4"/></svg></div><h3>Mide</h3><p>Reportes en tiempo real de cada cita y cierre.</p></div>
     </div>
   </div>
 </div>
@@ -377,11 +381,11 @@ footer{padding:80px 0 40px;background:#fff}
       <p class="lead rv d1">Mejorar drásticamente tu tasa de conversión. Cinco módulos conectados que cubren el ciclo comercial completo, del primer clic al contrato firmado.</p>
     </div>
     <div class="modules">
-      <div class="mod rv"><span class="n">01</span><h3>Sistemas de <span>captura</span></h3><p>Landing pages y formularios que convierten tráfico pagado en leads calificados.</p><span class="go" aria-hidden="true">→</span></div>
-      <div class="mod rv"><span class="n">02</span><h3>Automatización <span>de marketing</span></h3><p>Mensajes por SMS, llamadas y correo que se disparan según el comportamiento del prospecto.</p><span class="go" aria-hidden="true">→</span></div>
-      <div class="mod rv"><span class="n">03</span><h3>Nutrición <span>larga</span></h3><p>Mantente presente con quienes aún no están listos y regrésalos al embudo.</p><span class="go" aria-hidden="true">→</span></div>
-      <div class="mod rv"><span class="n">04</span><h3>Agenda <span>automática</span></h3><p>Citas por llamada, Zoom o presenciales con recordatorios que elevan la asistencia.</p><span class="go" aria-hidden="true">→</span></div>
-      <div class="mod rv"><span class="n">05</span><h3>CRM <span>y reporting</span></h3><p>Pipeline, alertas al equipo y reportes en tiempo real sobre citas y ventas.</p><span class="go" aria-hidden="true">→</span></div>
+      <div class="mod rv"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M6 8h8M6 11h5"/><path d="m14 13 7 3-3 1-1 3z"/></svg></span><h3>Sistemas de <span>captura</span></h3><p>Landing pages y formularios que convierten tráfico pagado en leads calificados.</p><span class="go" aria-hidden="true">→</span></div>
+      <div class="mod rv"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg></span><h3>Automatización <span>de marketing</span></h3><p>Mensajes por SMS, llamadas y correo que se disparan según el comportamiento del prospecto.</p><span class="go" aria-hidden="true">→</span></div>
+      <div class="mod rv"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/><path d="M12 8v4l3 2"/></svg></span><h3>Nutrición <span>larga</span></h3><p>Mantente presente con quienes aún no están listos y regrésalos al embudo.</p><span class="go" aria-hidden="true">→</span></div>
+      <div class="mod rv"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="17" cy="17" r="4.5"/><path d="M17 15v2l1.5 1"/></svg></span><h3>Agenda <span>automática</span></h3><p>Citas por llamada, Zoom o presenciales con recordatorios que elevan la asistencia.</p><span class="go" aria-hidden="true">→</span></div>
+      <div class="mod rv"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="m7 16 3-3 2.5 2L17 12"/></svg></span><h3>CRM <span>y reporting</span></h3><p>Pipeline, alertas al equipo y reportes en tiempo real sobre citas y ventas.</p><span class="go" aria-hidden="true">→</span></div>
     </div>
   </div>
 </section>
@@ -408,19 +412,19 @@ footer{padding:80px 0 40px;background:#fff}
   <div class="wrap">
     <div class="pillars">
       <div class="pillar rv">
-        <div class="n">01</div><h3>Comportamientos</h3><div class="k">Esperas que tus clientes</div>
+        <div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M3 21v-1a6 6 0 0 1 9.5-4.9"/><path d="M15 18h6M18 15l3 3-3 3"/></svg></div><h3>Comportamientos</h3><div class="k">Esperas que tus clientes</div>
         <ul><li>Respondan llamadas</li><li>Contesten a tus vendedores</li><li>Agenden citas</li><li>Compren</li></ul>
       </div>
       <div class="pillar rv d1">
-        <div class="n">02</div><h3>Motivación</h3><div class="k">Comunica persuasivamente</div>
+        <div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.6 0-4-3-6.4-4-9.4-1 2-2 3-3.5 3.5C11 7 11 4 9 2c0 4-4 7-4 13.4C5 19.3 8 22 12 22z"/><path d="M12 22c-1.7 0-3-1.2-3-3 0-2 1.5-3 2-4.5 1 1.5 4 2.4 4 4.5 0 1.8-1.3 3-3 3z"/></svg></div><h3>Motivación</h3><div class="k">Comunica persuasivamente</div>
         <ul><li>Mensajes visuales y enfocados en el futuro</li><li>Inercia y dirección</li><li>Escasez y prueba social</li></ul>
       </div>
       <div class="pillar rv d2">
-        <div class="n">03</div><h3>Habilidad</h3><div class="k">Deberás enfocarte en</div>
+        <div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18a9 9 0 1 1 17 0"/><path d="m12 17 4.5-5.5"/><circle cx="12" cy="17" r="1.2"/></svg></div><h3>Habilidad</h3><div class="k">Deberás enfocarte en</div>
         <ul><li>Prospectos con capacidad de pago</li><li>Reducir tiempo, movimiento y esfuerzo cognitivo</li><li>Eliminar fricción</li></ul>
       </div>
       <div class="pillar key rv d3">
-        <div class="n">04 · UnoSuite</div><h3>Señales</h3><div class="k">UnoSuite te ayuda a</div>
+        <div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><span>UnoSuite</span></div><h3>Señales</h3><div class="k">UnoSuite te ayuda a</div>
         <ul><li>Alertar a vendedores y gerencia</li><li>Enviar bienvenida y recordatorios por SMS, voz y email</li><li>Nutrir leads en todos los canales</li><li>Automatizar marketing y ventas</li></ul>
       </div>
     </div>
@@ -438,18 +442,18 @@ footer{padding:80px 0 40px;background:#fff}
       <p class="lead rv d2">Diseñado por expertos en venta uno a uno. Vende más propiedades, más rápido y con menos recursos.</p>
     </div>
     <div class="outcomes rv">
-      <div class="out"><span class="n">01</span><p>Reducir el tiempo entre que llega un lead y un vendedor lo contacta.</p></div>
-      <div class="out"><span class="n">02</span><p>Identificar a los leads que quieren comprar este mes.</p></div>
-      <div class="out"><span class="n">03</span><p>Mantenerte presente 1, 3 y 6+ meses con quienes no avanzaron.</p></div>
-      <div class="out"><span class="n">04</span><p>Reducir la rotación de vendedores con prospectos de calidad y más comisiones.</p></div>
-      <div class="out"><span class="n">05</span><p>Recibir alertas si un vendedor no atendió a un prospecto a tiempo.</p></div>
-      <div class="out"><span class="n">06</span><p>Regresar al embudo a leads que te contactaron hace 1, 3 o 6 meses.</p></div>
-      <div class="out"><span class="n">07</span><p>Mantener el pipeline lleno de oportunidades reales.</p></div>
-      <div class="out"><span class="n">08</span><p>Facilitar el agendado de citas por llamada, Zoom o en persona.</p></div>
-      <div class="out"><span class="n">09</span><p>Responder más rápido y fortalecer la conexión emocional.</p></div>
-      <div class="out"><span class="n">10</span><p>Aumentar el showrate con recordatorios por SMS, email y voz.</p></div>
-      <div class="out"><span class="n">11</span><p>Diseñar tu comunicación desde la estrategia y entregarla mes tras mes.</p></div>
-      <div class="out"><span class="n">12</span><p>Ver en tiempo real los resultados de cada cita.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="12" r="7.5"/><path d="M14 8v4l2.5 1.5M2 8.5h4M3 12h3M2 15.5h4"/></svg></span><p>Reducir el tiempo entre que llega un lead y un vendedor lo contacta.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><p>Identificar a los leads que quieren comprar este mes.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M15 16a3 3 0 1 1-.9-2.1"/><path d="M15 12.5V14h-1.5"/></svg></span><p>Mantenerte presente 1, 3 y 6+ meses con quienes no avanzaron.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 3.5 1.1"/><path d="m16 18 2 2 4-4"/></svg></span><p>Reducir la rotación de vendedores con prospectos de calidad y más comisiones.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></span><p>Recibir alertas si un vendedor no atendió a un prospecto a tiempo.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h14l-5.5 7v7l-3 1.5V11z"/><path d="M21 9v4a3 3 0 0 1-3 3h-4"/><path d="m16 14-2 2 2 2"/></svg></span><p>Regresar al embudo a leads que te contactaron hace 1, 3 o 6 meses.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span><p>Mantener el pipeline lleno de oportunidades reales.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10.5 6-3.5v10l-6-3.5"/></svg></span><p>Facilitar el agendado de citas por llamada, Zoom o en persona.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20.5l1.4-5A8.5 8.5 0 1 1 21 11.5z"/><path d="M12 15s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z"/></svg></span><p>Responder más rápido y fortalecer la conexión emocional.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/></svg></span><p>Aumentar el showrate con recordatorios por SMS, email y voz.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><p>Diseñar tu comunicación desde la estrategia y entregarla mes tras mes.</p></div>
+      <div class="out"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg></span><p>Ver en tiempo real los resultados de cada cita.</p></div>
     </div>
   </div>
 </section>
@@ -487,10 +491,10 @@ footer{padding:80px 0 40px;background:#fff}
     </div>
     <div>
       <div class="needs">
-        <div class="need rv"><span class="n">01</span><span>Mejorar el valor percibido y la sensación de oportunidad.</span></div>
-        <div class="need rv d1"><span class="n">02</span><span>Generar confianza inmediata en el desarrollo y en los vendedores.</span></div>
-        <div class="need rv d2"><span class="n">03</span><span>Atraer, capturar y mantener la comunicación en todo el viaje de compra.</span></div>
-        <div class="need rv d3"><span class="n">04</span><span>Motivar, persuadir y guiar al prospecto hasta la compra.</span></div>
+        <div class="need rv"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M12 21 8 9l2-6M12 21l4-12-2-6"/></svg></span><span>Mejorar el valor percibido y la sensación de oportunidad.</span></div>
+        <div class="need rv d1"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Generar confianza inmediata en el desarrollo y en los vendedores.</span></div>
+        <div class="need rv d2"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg></span><span>Atraer, capturar y mantener la comunicación en todo el viaje de compra.</span></div>
+        <div class="need rv d3"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span>Motivar, persuadir y guiar al prospecto hasta la compra.</span></div>
       </div>
       <div class="aud-note rv">Si ya tienes una oferta de valor sólida y un equipo de generación de demanda, <b>UnoSuite es lo único que te falta</b> para hiperacelerar tus ventas.</div>
     </div>
